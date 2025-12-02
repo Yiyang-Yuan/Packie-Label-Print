@@ -1,0 +1,32 @@
+appId: com.courierit.labelprinter
+productName: CourierIT Label Printer
+copyright: Copyright © 2025 CourierIT
+
+directories:
+  output: release
+  buildResources: resources
+
+files:
+  - dist/**/*
+  - node_modules/**/*
+  - package.json
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  artifactName: ${productName}-Setup-${version}.${ext}
+
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: ${productName}
+  runAfterFinish: true
+
+publish:
+  provider: generic
+  url: https://packie.co.nz/updates/
